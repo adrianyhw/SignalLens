@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalLens Mockups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #111827;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(1220px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 34px 0 44px;
+    }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 740px;
+      margin: 0;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .status-chip {
+      flex: 0 0 auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #334155;
+      background: #ffffff;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .direction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .intent-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .intent-stage,
+    .intent-settings {
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08);
+    }
+
+    .intent-stage {
+      padding: 18px;
+    }
+
+    .intent-settings {
+      padding: 16px;
+    }
+
+    .intent-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .intent-tab {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #334155;
+      padding: 10px;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-height: 72px;
+    }
+
+    .intent-tab strong {
+      display: block;
+      color: #0f172a;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .intent-tab span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .intent-tab.active {
+      border-color: #14b8a6;
+      background: #ecfeff;
+      box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.24);
+    }
+
+    .intent-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .reading-surface {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 14px;
+    }
+
+    .intent-popup {
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      min-height: 250px;
+    }
+
+    .intent-popup h3,
+    .intent-settings h2,
+    .intent-stage h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .intent-popup p,
+    .intent-settings p,
+    .intent-stage p {
+      color: #64748b;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .intent-popup p {
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .setting-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .setting-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .setting-value {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .toggle {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: #14b8a6;
+      position: relative;
+    }
+
+    .toggle::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+    }
+
+    .inline-note {
+      margin: 18px 0 20px;
+      border-left: 4px solid #14b8a6;
+      background: #ecfeff;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .context-prompt {
+      margin-top: 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #eff6ff;
+      padding: 12px;
+    }
+
+    .context-prompt strong {
+      display: block;
+      color: #1d4ed8;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .context-prompt p {
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .prompt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .prompt-actions button {
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #1e40af;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 34px;
+    }
+
+    .badge-preview {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 24px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 7px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+    }
+
+    .prompt-actions button:first-child {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .privacy-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .privacy-item {
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+      background: #f0fdf4;
+      padding: 10px;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .direction-card {
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .direction-card:hover,
+    .direction-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(20, 184, 166, 0.75);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.13);
+      outline: none;
+    }
+
+    .direction-card.selected {
+      outline: 3px solid rgba(20, 184, 166, 0.35);
+      border-color: #14b8a6;
+    }
+
+    .preview-browser {
+      background: #f8fafc;
+      min-height: 360px;
+      padding: 12px;
+    }
+
+    .browser-bar {
+      height: 20px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 8px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #94a3b8;
+    }
+
+    .mock-page {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 12px;
+      background: #ffffff;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      min-height: 235px;
+    }
+
+    .article-title {
+      height: 18px;
+      width: 72%;
+      border-radius: 3px;
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .line {
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 7px 0;
+    }
+
+    .line.short { width: 72%; }
+    .line.mid { width: 84%; }
+    .line.fade { background: #e8eef5; opacity: 0.58; }
+    .line.hide { opacity: 0.18; }
+
+    .focus-block {
+      border-left: 4px solid #14b8a6;
+      background: #ecfeff;
+      padding: 7px 8px;
+      border-radius: 0 5px 5px 0;
+      margin: 9px 0;
+    }
+
+    .focus-block.warm {
+      border-left-color: #eab308;
+      background: #fefce8;
+    }
+
+    .outline-hit {
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      padding: 6px;
+      margin: 7px 0;
+    }
+
+    .dimmed {
+      filter: blur(0.4px);
+      opacity: 0.28;
+    }
+
+    .side-noise {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ad-box,
+    .nav-box {
+      height: 36px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      opacity: 0.8;
+    }
+
+    .ad-box.quiet,
+    .nav-box.quiet {
+      opacity: 0.15;
+    }
+
+    .popup {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 92px;
+    }
+
+    .popup.light {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #dbe3ec;
+    }
+
+    .popup h4 {
+      font-size: 13px;
+      margin: 0 0 9px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 38px;
+      gap: 8px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 11px;
+    }
+
+    .slider {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6 0 62%, #334155 62%);
+    }
+
+    .light .slider {
+      background: linear-gradient(90deg, #2563eb 0 58%, #dbe3ec 58%);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .mini-pill {
+      min-height: 18px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.14);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .light .mini-pill {
+      background: #eef2f7;
+    }
+
+    .direction-body {
+      padding: 14px;
+    }
+
+    .direction-body h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .direction-body p {
+      margin: 0;
+      color: #475569;
+      line-height: 1.45;
+      min-height: 62px;
+    }
+
+    .selection-note {
+      margin-top: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px 16px;
+      color: #334155;
+    }
+
+    @media (max-width: 980px) {
+      header {
+        display: block;
+      }
+
+      .status-chip {
+        display: inline-flex;
+        margin-top: 14px;
+      }
+
+      .direction-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: min(100vw - 20px, 1220px);
+        padding-top: 22px;
+      }
+
+      .mock-page {
+        grid-template-columns: 1fr;
+      }
+
+      .side-noise {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>SignalLens</h1>
+        <p class="subtitle">Initial mockups for a Chrome extension that applies an 80/20 reading lens: find the highest-value sections, emphasize them, and soften everything else without breaking the page.</p>
+      </div>
+      <div class="status-chip" id="status">Click a direction to select</div>
+    </header>
+
+    <section class="intent-panel" aria-label="Unified intent-first design">
+      <div class="intent-stage">
+        <h2>Unified Direction: Intent-First Focus</h2>
+        <p>The extension starts by asking what the user is trying to do, then applies the matching 80/20 emphasis strategy.</p>
+
+        <div class="intent-tabs" role="tablist" aria-label="Reading intentions">
+          <button class="intent-tab active" type="button" data-intent="scan">
+            <strong>Quick Scan</strong>
+            <span>Students and general work</span>
+          </button>
+          <button class="intent-tab" type="button" data-intent="balance">
+            <strong>Balanced Review</strong>
+            <span>Legal, compliance, operations</span>
+          </button>
+          <button class="intent-tab" type="button" data-intent="research">
+            <strong>Research Precision</strong>
+            <span>Claims, evidence, knowledge work</span>
+          </button>
+        </div>
+
+        <div class="intent-preview">
+          <div class="reading-surface" id="intentSurface">
+            <div class="article-title"></div>
+            <div class="line mid"></div>
+            <div class="line short"></div>
+            <div class="focus-block warm">
+              <div class="line mid"></div>
+              <div class="line short"></div>
+            </div>
+            <div class="line hide"></div>
+            <div class="focus-block warm">
+              <div class="line"></div>
+              <div class="line mid"></div>
+            </div>
+            <div class="line hide short"></div>
+          </div>
+
+          <aside class="intent-popup">
+            <h3 id="intentTitle">Quick Scan</h3>
+            <p id="intentCopy">Highlights the gist, summary-like paragraphs, headings, and high-signal phrases before the user decides whether to read deeply.</p>
+            <div class="setting-list">
+              <div class="setting-row"><span>Coverage target</span><span class="setting-value" id="coverageValue">15%</span></div>
+              <div class="setting-row"><span>Declutter level</span><span class="setting-value" id="declutterValue">High</span></div>
+              <div class="setting-row"><span>Signal priority</span><span class="setting-value" id="signalValue">Gist</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <aside class="intent-settings">
+        <h2>User Controls</h2>
+        <p>Presets keep it simple, while deeper settings let expert users tune the extension to their work.</p>
+        <div class="setting-list">
+          <div class="setting-row"><span>Remember intent per website</span><span class="setting-value">Default on</span></div>
+          <div class="setting-row"><span>Popup badge recheck</span><span class="toggle" aria-hidden="true"></span></div>
+          <div class="setting-row"><span>Highlight style</span><span class="setting-value">Color, outline, underline</span></div>
+          <div class="setting-row"><span>Minimize style</span><span class="setting-value">Dim or collapse</span></div>
+          <div class="setting-row"><span>Focus areas</span><span class="setting-value">Claims, stats, definitions</span></div>
+          <div class="setting-row"><span>Real-time response</span><span class="setting-value">On scroll and page changes</span></div>
+        </div>
+        <div class="context-prompt">
+          <strong><span class="badge-preview">?</span>Popup badge recheck</strong>
+          <p>The badge pulses only when the page strongly suggests a better mode. Opening the popup asks: switch this thesis or research source to Research Precision?</p>
+          <div class="prompt-actions">
+            <button type="button">Switch mode</button>
+            <button type="button">Keep current</button>
+          </div>
+        </div>
+        <div class="privacy-strip" aria-label="Privacy and pricing stance">
+          <div class="privacy-item">Free MVP</div>
+          <div class="privacy-item">No login</div>
+          <div class="privacy-item">No analytics tracking</div>
+        </div>
+      </aside>
+    </section>
+
+    <p class="inline-note">Default behavior: remember the user's intent for each website locally. If the page strongly signals another intention, such as a thesis, academic paper, DOI page, or research repository, the extension updates its toolbar badge and asks inside the popup before changing modes. SignalLens starts free, without accounts, and without extension-side analytics.</p>
+
+    <section class="direction-grid" aria-label="Design directions">
+      <article class="direction-card" tabindex="0" data-choice="Balanced Focus Lens">
+        <div class="preview-browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="mock-page">
+            <div>
+              <div class="article-title"></div>
+              <div class="line mid"></div>
+              <div class="line short"></div>
+              <div class="focus-block">
+                <div class="line mid"></div>
+                <div class="line short"></div>
+              </div>
+              <div class="line fade"></div>
+              <div class="line fade short"></div>
+              <div class="focus-block">
+                <div class="line mid"></div>
+                <div class="line"></div>
+              </div>
+              <div class="line fade"></div>
+            </div>
+            <div class="side-noise">
+              <div class="nav-box quiet"></div>
+              <div class="ad-box quiet"></div>
+              <div class="ad-box quiet"></div>
+            </div>
+          </div>
+          <div class="popup">
+            <h4>Focus Lens</h4>
+            <div class="control-row"><span>Essential coverage</span><div>20%</div></div>
+            <div class="slider"></div>
+            <div class="pill-row"><span class="mini-pill">Highlight</span><span class="mini-pill">Dim extras</span></div>
+          </div>
+        </div>
+        <div class="direction-body">
+          <h2>A. Balanced Focus Lens</h2>
+          <p>Clear highlights, gentle decluttering, and a practical popup. Best default for broad browsing.</p>
+        </div>
+      </article>
+
+      <article class="direction-card" tabindex="0" data-choice="Speed Reader Mode">
+        <div class="preview-browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="mock-page">
+            <div>
+              <div class="article-title"></div>
+              <div class="line hide"></div>
+              <div class="focus-block warm">
+                <div class="line mid"></div>
+                <div class="line short"></div>
+              </div>
+              <div class="line hide short"></div>
+              <div class="focus-block warm">
+                <div class="line"></div>
+                <div class="line mid"></div>
+              </div>
+              <div class="line hide"></div>
+              <div class="line hide short"></div>
+              <div class="focus-block warm">
+                <div class="line mid"></div>
+              </div>
+            </div>
+            <div class="side-noise dimmed">
+              <div class="nav-box"></div>
+              <div class="ad-box"></div>
+              <div class="ad-box"></div>
+            </div>
+          </div>
+          <div class="popup">
+            <h4>Speed Pass</h4>
+            <div class="control-row"><span>Compression</span><div>High</div></div>
+            <div class="slider"></div>
+            <div class="pill-row"><span class="mini-pill">Collapse</span><span class="mini-pill">Key only</span></div>
+          </div>
+        </div>
+        <div class="direction-body">
+          <h2>B. Speed Reader Mode</h2>
+          <p>More aggressive: collapses low-value text and pushes the user through the page quickly.</p>
+        </div>
+      </article>
+
+      <article class="direction-card" tabindex="0" data-choice="Research Analyst">
+        <div class="preview-browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="mock-page">
+            <div>
+              <div class="article-title"></div>
+              <div class="line mid"></div>
+              <div class="outline-hit">
+                <div class="line"></div>
+                <div class="line short"></div>
+              </div>
+              <div class="line fade"></div>
+              <div class="outline-hit">
+                <div class="line mid"></div>
+                <div class="line"></div>
+              </div>
+              <div class="line fade short"></div>
+            </div>
+            <div class="side-noise">
+              <div class="nav-box quiet"></div>
+              <div class="ad-box quiet"></div>
+              <div class="ad-box quiet"></div>
+            </div>
+          </div>
+          <div class="popup light">
+            <h4>Analyst Focus</h4>
+            <div class="control-row"><span>Priority signals</span><div>6</div></div>
+            <div class="slider"></div>
+            <div class="pill-row"><span class="mini-pill">Claims</span><span class="mini-pill">Stats</span><span class="mini-pill">Quotes</span></div>
+          </div>
+        </div>
+        <div class="direction-body">
+          <h2>C. Research Analyst</h2>
+          <p>Structured, configurable, and precise. Better for dense reports, research, and knowledge work.</p>
+        </div>
+      </article>
+    </section>
+
+    <p class="selection-note">My recommendation for the MVP is A: Balanced Focus Lens. It has enough visible value to feel useful immediately, while avoiding the trust problems of over-collapsing content before the relevance algorithm proves itself.</p>
+  </main>
+
+  <script>
+    const cards = [...document.querySelectorAll(".direction-card")];
+    const status = document.querySelector("#status");
+    const tabs = [...document.querySelectorAll(".intent-tab")];
+    const intentTitle = document.querySelector("#intentTitle");
+    const intentCopy = document.querySelector("#intentCopy");
+    const coverageValue = document.querySelector("#coverageValue");
+    const declutterValue = document.querySelector("#declutterValue");
+    const signalValue = document.querySelector("#signalValue");
+    const intentSurface = document.querySelector("#intentSurface");
+
+    const intents = {
+      scan: {
+        title: "Quick Scan",
+        copy: "Highlights the gist, summary-like paragraphs, headings, and high-signal phrases before the user decides whether to read deeply.",
+        coverage: "15%",
+        declutter: "High",
+        signal: "Gist",
+        blocks: "scan"
+      },
+      balance: {
+        title: "Balanced Review",
+        copy: "Emphasizes core arguments while keeping surrounding context legible, useful when missing a detail has real cost.",
+        coverage: "30%",
+        declutter: "Low",
+        signal: "Context",
+        blocks: "balance"
+      },
+      research: {
+        title: "Research Precision",
+        copy: "Prioritizes claims, evidence, statistics, definitions, named entities, and quoted material for knowledge work.",
+        coverage: "20%",
+        declutter: "Medium",
+        signal: "Evidence",
+        blocks: "research"
+      }
+    };
+
+    function renderIntent(name) {
+      const intent = intents[name];
+      tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.intent === name));
+      intentTitle.textContent = intent.title;
+      intentCopy.textContent = intent.copy;
+      coverageValue.textContent = intent.coverage;
+      declutterValue.textContent = intent.declutter;
+      signalValue.textContent = intent.signal;
+
+      if (intent.blocks === "balance") {
+        intentSurface.innerHTML = `
+          <div class="article-title"></div>
+          <div class="line mid"></div>
+          <div class="focus-block"><div class="line mid"></div><div class="line short"></div></div>
+          <div class="line fade"></div>
+          <div class="focus-block"><div class="line"></div><div class="line mid"></div></div>
+          <div class="line fade short"></div>
+        `;
+      } else if (intent.blocks === "research") {
+        intentSurface.innerHTML = `
+          <div class="article-title"></div>
+          <div class="line mid"></div>
+          <div class="outline-hit"><div class="line"></div><div class="line short"></div></div>
+          <div class="line fade"></div>
+          <div class="outline-hit"><div class="line mid"></div><div class="line"></div></div>
+          <div class="line fade short"></div>
+        `;
+      } else {
+        intentSurface.innerHTML = `
+          <div class="article-title"></div>
+          <div class="line mid"></div>
+          <div class="line short"></div>
+          <div class="focus-block warm"><div class="line mid"></div><div class="line short"></div></div>
+          <div class="line hide"></div>
+          <div class="focus-block warm"><div class="line"></div><div class="line mid"></div></div>
+          <div class="line hide short"></div>
+        `;
+      }
+    }
+
+    function selectCard(card) {
+      cards.forEach((item) => item.classList.remove("selected"));
+      card.classList.add("selected");
+      status.textContent = "Selected: " + card.dataset.choice;
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => selectCard(card));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectCard(card);
+        }
+      });
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => renderIntent(tab.dataset.intent));
+    });
+  </script>
+</body>
+</html>
