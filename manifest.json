@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "SignalLens",
+  "version": "0.1.0",
+  "description": "Highlight the highest-value reading content based on your intent, locally and privately.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "SignalLens",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/core/settings.js",
+        "src/core/intent-detector.js",
+        "src/core/scoring.js",
+        "src/content/content-script.js"
+      ],
+      "css": [
+        "src/content/content-script.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

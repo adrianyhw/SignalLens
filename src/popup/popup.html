@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalLens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="header">
+      <div>
+        <h1>SignalLens</h1>
+        <p id="siteLabel">Reading focus for this page</p>
+      </div>
+      <span id="statusPill" class="status-pill">Ready</span>
+    </header>
+
+    <section id="recheckCard" class="recheck-card hidden">
+      <strong>Mode recheck</strong>
+      <p id="recheckText">This page may fit another reading mode.</p>
+      <div class="action-row">
+        <button id="switchModeButton" class="primary-button" type="button">Switch mode</button>
+        <button id="keepModeButton" class="secondary-button" type="button">Keep current</button>
+      </div>
+    </section>
+
+    <section class="mode-grid" aria-label="Reading intent">
+      <button class="mode-button" type="button" data-intent="quickScan">
+        <strong>Quick Scan</strong>
+        <span>Fast orientation</span>
+      </button>
+      <button class="mode-button" type="button" data-intent="balancedReview">
+        <strong>Balanced Review</strong>
+        <span>Keep context visible</span>
+      </button>
+      <button class="mode-button" type="button" data-intent="researchPrecision">
+        <strong>Research Precision</strong>
+        <span>Claims and evidence</span>
+      </button>
+    </section>
+
+    <section class="settings-card">
+      <label for="coverageRange">
+        <span>Coverage target</span>
+        <strong id="coverageValue">20%</strong>
+      </label>
+      <input id="coverageRange" type="range" min="10" max="40" step="5" value="20">
+
+      <label for="declutterSelect">
+        <span>Declutter</span>
+      </label>
+      <select id="declutterSelect">
+        <option value="none">None</option>
+        <option value="dim">Dim extras</option>
+        <option value="collapse">Collapse extras</option>
+      </select>
+
+      <label class="toggle-row">
+        <span>Popup badge rechecks</span>
+        <input id="badgeToggle" type="checkbox" checked>
+      </label>
+    </section>
+
+    <footer class="footer-actions">
+      <button id="reanalyzeButton" class="secondary-button" type="button">Re-analyze</button>
+      <button id="disableButton" class="danger-button" type="button">Disable site</button>
+    </footer>
+  </main>
+
+  <script src="../core/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

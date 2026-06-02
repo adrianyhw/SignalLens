@@ -1,0 +1,9 @@
+{
+  "name": "signallens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Privacy-first Chrome extension that highlights high-value reading content based on user intent.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

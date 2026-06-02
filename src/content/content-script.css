@@ -1,0 +1,31 @@
+.signallens-highlight {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.08)) !important;
+  border-left: 4px solid #14b8a6 !important;
+  border-radius: 0 6px 6px 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.12) !important;
+}
+
+.signallens-highlight.signallens-quick-scan {
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.22), rgba(234, 179, 8, 0.08)) !important;
+  border-left-color: #eab308 !important;
+}
+
+.signallens-highlight.signallens-research-precision {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border: 2px solid rgba(37, 99, 235, 0.58) !important;
+  border-left-width: 4px !important;
+}
+
+.signallens-dim {
+  opacity: 0.38 !important;
+  transition: opacity 160ms ease !important;
+}
+
+.signallens-dim:hover,
+.signallens-dim:focus-within {
+  opacity: 1 !important;
+}
+
+.signallens-hidden {
+  display: none !important;
+}
